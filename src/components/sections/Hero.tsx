@@ -2,8 +2,10 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Hero3D } from "@/components/3d/Hero3D";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
+import Link from "next/link";
+import { DepthParallaxWords } from "@/components/ui/depth-parallax-words";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -67,41 +69,62 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-[90vw]"
         >
-          <h1 className="font-display font-bold uppercase tracking-tighter text-white leading-[0.85] text-[15vw] sm:text-[12vw] md:text-[10vw]">
+          <h1 className="font-display font-bold uppercase tracking-tighter text-white leading-[0.85] text-[12vw] sm:text-[10vw] md:text-[8vw] mb-4">
             NEXUS <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/80 to-white/20">
               WORLD
             </span>
           </h1>
-        </motion.div>
-
-        <div className="absolute bottom-12 left-6 right-6 flex justify-between items-end">
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="font-sans text-secondary text-sm md:text-base max-w-sm leading-relaxed"
-          >
-            Premium Digital Product Design Studio. We engineer award-winning interactive experiences.
-          </motion.p>
+          
+          <div className="font-display text-2xl md:text-3xl lg:text-4xl text-white mb-8 tracking-tight">
+            <DepthParallaxWords text="We design and build digital products." />
+          </div>
           
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="flex flex-col items-center gap-4"
+            transition={{ duration: 1, delay: 1 }}
+            className="font-sans text-secondary text-sm md:text-base max-w-md leading-relaxed mb-10"
           >
-            <span className="font-sans text-[10px] tracking-widest text-secondary uppercase rotate-90 origin-right translate-x-4">
-              Scroll
-            </span>
-            <div className="w-[1px] h-16 bg-white/20 relative overflow-hidden">
-              <motion.div 
-                animate={{ y: ["-100%", "100%"] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                className="absolute top-0 left-0 w-full h-1/2 bg-white"
-              />
-            </div>
+            Strategy, design, technology and AI — working together to turn ideas into digital experiences.
           </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="flex flex-col sm:flex-row gap-4 pointer-events-auto"
+          >
+            <Link href="#contact" className="group relative overflow-hidden bg-white text-black px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 w-fit">
+              <span className="relative z-10 flex items-center gap-2">
+                Start a Project
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </span>
+              <div className="absolute inset-0 bg-accent transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
+              <span className="absolute inset-0 z-10 flex items-center justify-center gap-2 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                Start a Project
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </Link>
+            
+            <Link href="/work" className="group relative overflow-hidden bg-transparent border border-white/20 text-white px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors hover:border-white/60 w-fit">
+              View Our Work
+            </Link>
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-12 right-6 flex flex-col items-center gap-4">
+          <span className="font-sans text-[10px] tracking-widest text-secondary uppercase rotate-90 origin-right translate-x-4">
+            Scroll
+          </span>
+          <div className="w-[1px] h-16 bg-white/20 relative overflow-hidden">
+            <motion.div 
+              animate={{ y: ["-100%", "100%"] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+              className="absolute top-0 left-0 w-full h-1/2 bg-white"
+            />
+          </div>
         </div>
       </motion.div>
 

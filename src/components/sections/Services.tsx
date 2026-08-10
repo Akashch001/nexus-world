@@ -2,28 +2,26 @@
 
 import { motion } from "framer-motion";
 import { 
-  PenTool, 
   Target, 
-  Cloud, 
-  Smartphone, 
-  Globe, 
-  Shapes, 
+  PenTool, 
   Layers, 
-  Code2, 
-  Cpu 
+  Globe, 
+  Smartphone, 
+  Cloud, 
+  Cpu, 
+  Shapes 
 } from "lucide-react";
 import { useState } from "react";
 
 const services = [
-  { id: "01", title: "UI/UX Design", icon: PenTool, desc: "Architecting intuitive user journeys and premium interfaces." },
-  { id: "02", title: "Product Strategy", icon: Target, desc: "Data-driven roadmaps for scalable digital products." },
-  { id: "03", title: "SaaS Platforms", icon: Cloud, desc: "End-to-end development of robust enterprise software." },
-  { id: "04", title: "Mobile Apps", icon: Smartphone, desc: "Native and cross-platform mobile experiences." },
-  { id: "05", title: "Web Experiences", icon: Globe, desc: "Immersive, high-performance web applications." },
-  { id: "06", title: "Branding", icon: Shapes, desc: "Forward-thinking visual identities and positioning." },
-  { id: "07", title: "Design Systems", icon: Layers, desc: "Scalable component libraries and design tokens." },
-  { id: "08", title: "Frontend Dev", icon: Code2, desc: "Pixel-perfect implementation with modern frameworks." },
-  { id: "09", title: "AI Experiences", icon: Cpu, desc: "Integrating intelligent models into user workflows." },
+  { id: "01", title: "Product Strategy", icon: Target, desc: "Define the product, its users and the path forward." },
+  { id: "02", title: "UI/UX Design", icon: PenTool, desc: "Create clear flows, interfaces and digital experiences." },
+  { id: "03", title: "Design Systems", icon: Layers, desc: "Build reusable systems that keep products consistent and scalable." },
+  { id: "04", title: "Web Development", icon: Globe, desc: "Turn designs into fast, responsive digital experiences." },
+  { id: "05", title: "Mobile Apps", icon: Smartphone, desc: "Design and build thoughtful mobile experiences." },
+  { id: "06", title: "SaaS Products", icon: Cloud, desc: "Design and develop scalable software products." },
+  { id: "07", title: "AI Experiences", icon: Cpu, desc: "Bring useful AI into products and workflows." },
+  { id: "08", title: "Branding", icon: Shapes, desc: "Create digital identities that help brands stand out." },
 ];
 
 export function Services() {
@@ -44,7 +42,7 @@ export function Services() {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10 max-w-7xl">
         
         {/* Section Header */}
         <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -56,12 +54,12 @@ export function Services() {
           >
             <span className="font-sans text-accent text-xs font-bold tracking-[0.2em] uppercase mb-4 flex items-center gap-4">
               <span className="w-8 h-[1px] bg-accent"></span>
-              /03 — CAPABILITIES
+              /04 — CAPABILITIES
             </span>
             <h2 className="font-display text-4xl md:text-6xl font-bold uppercase tracking-tighter text-white">
-              Digital <br />
+              What We <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-white/40">
-                Arsenal
+                Do
               </span>
             </h2>
           </motion.div>
@@ -75,13 +73,13 @@ export function Services() {
           >
             <div className="font-sans text-secondary text-xs tracking-widest uppercase border border-white/10 p-4 inline-block bg-cards">
               SYS.STATUS: OPERATIONAL <br />
-              MODULES: 09 ACTIVE
+              MODULES: 08 ACTIVE
             </div>
           </motion.div>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-white/10 border border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-white/10 border border-white/10">
           {services.map((service, index) => {
             const isHovered = hoveredIndex === index;
             
@@ -110,8 +108,8 @@ export function Services() {
                   />
                 </div>
 
-                <div className="relative z-10 mt-12">
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-white mb-2 transition-transform duration-500 group-hover:-translate-y-1">
+                <div className="relative z-10 mt-8">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-white mb-2 transition-transform duration-500 group-hover:-translate-y-1">
                     {service.title}
                   </h3>
                   <div className="h-0 overflow-hidden opacity-0 group-hover:h-auto group-hover:opacity-100 transition-all duration-500">

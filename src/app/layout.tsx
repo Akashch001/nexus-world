@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Preloader } from "@/components/ui/Preloader";
+import { TawkChat } from "@/components/ui/TawkChat";
 
 // Configure fonts
 const inter = Inter({
@@ -17,8 +19,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "NEXUS | Premium Digital Product Design Studio",
-  description: "Award-winning interactive website that combines technology, architecture, editorial design, and 3D graphics.",
+  title: "Nexus World — Digital Product Design & Development",
+  description: "Nexus World designs and builds digital products across strategy, UI/UX, web, mobile, SaaS, branding and AI.",
 };
 
 export default function RootLayout({
@@ -29,7 +31,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <Preloader />
         <SmoothScroll>{children}</SmoothScroll>
+        <TawkChat />
       </body>
     </html>
   );

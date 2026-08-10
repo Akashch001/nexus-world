@@ -4,7 +4,7 @@ import { ClientMarquee } from "@/components/sections/ClientMarquee";
 import { AboutNexus } from "@/components/sections/AboutNexus";
 import { Services } from "@/components/sections/Services";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { Process } from "@/components/sections/Process";
 import { ClientNetwork } from "@/components/sections/ClientNetwork";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
@@ -18,7 +18,7 @@ export default function Home() {
       <AboutNexus />
       <Services />
       <FeaturedWork />
-      <Testimonials />
+      <Process />
       <ClientNetwork />
       <Contact />
       <Footer />

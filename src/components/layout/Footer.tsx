@@ -18,11 +18,11 @@ export function Footer() {
                 <span className="text-black font-display font-bold text-sm leading-none">N</span>
               </div>
               <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-accent transition-colors">
-                NEXUS_
+                NEXUS
               </span>
             </Link>
             <p className="text-secondary text-sm leading-relaxed max-w-xs">
-              Premium Digital Product Design Studio. Engineering the future of interactive web experiences.
+              Digital product design and development.
             </p>
           </div>
 
@@ -34,9 +34,9 @@ export function Footer() {
             <ul className="space-y-3">
               {[
                 { label: "Work", href: "/work" },
-                { label: "Services", href: "/#services" },
-                { label: "About", href: "/#about" },
-                { label: "Labs", href: "/work" }
+                { label: "Services", href: "/services" },
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/#contact" }
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-secondary hover:text-white transition-colors text-sm flex items-center gap-2 group">
