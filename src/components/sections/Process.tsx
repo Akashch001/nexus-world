@@ -50,7 +50,7 @@ export function Process() {
               <div>
                 <div className="flex justify-between items-center mb-6">
                   <span className="font-sans text-accent text-[10px] tracking-widest border border-white/10 px-2 py-1 bg-black/50">
-                    // PHASE_{p.id}
+                    {"// PHASE_"}{p.id}
                   </span>
                   <p.icon className="w-6 h-6 text-white/20 group-hover:text-accent transition-colors duration-500" />
                 </div>

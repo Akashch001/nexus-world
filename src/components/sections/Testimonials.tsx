@@ -66,7 +66,7 @@ export function Testimonials() {
               <div>
                 <Quote className="w-8 h-8 text-white/20 mb-6 group-hover:text-accent transition-colors duration-500" />
                 <p className="font-display text-xl md:text-2xl text-white leading-tight mb-8">
-                  "{t.quote}"
+                  &quot;{t.quote}&quot;
                 </p>
               </div>
               <div className="border-t border-white/10 pt-6">
@@ -76,7 +76,7 @@ export function Testimonials() {
                     <p className="font-sans text-secondary text-xs mt-1">{t.role}</p>
                   </div>
                   <div className="font-sans text-accent text-[10px] tracking-widest border border-white/10 px-2 py-1 bg-black/50">
-                    // {t.sector}
+                    {"// "}{t.sector}
                   </div>
                 </div>
               </div>

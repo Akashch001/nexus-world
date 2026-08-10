@@ -68,7 +68,7 @@ export function Footer() {
           {/* System Data Col */}
           <div className="md:col-span-1 flex flex-col items-start md:items-end text-left md:text-right">
              <div className="font-sans text-[10px] tracking-widest text-secondary uppercase border border-white/10 p-4 inline-block bg-cards">
-              <span className="text-accent block mb-2">// SYSTEM LOG</span>
+              <span className="text-accent block mb-2">{"// SYSTEM LOG"}</span>
               STATUS: ONLINE <br />
               FRAMEWORK: NEXT.JS <br />
               ENGINE: V 1.0.0

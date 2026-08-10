@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 
 export function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
-  const [showPreloader, setShowPreloader] = useState(true);
+  const [showPreloader] = useState(() => {
+    if (typeof window !== "undefined") {
+      return !sessionStorage.getItem("nexus_loaded");
+    }
+    return true;
+  });
 
   useEffect(() => {
-    // Check if the user has already seen the preloader in this session
-    const hasLoaded = sessionStorage.getItem("nexus_loaded");
-    if (hasLoaded) {
-      setShowPreloader(false);
-      return;
-    }
+    if (!showPreloader) return;
 
     // Prevent scrolling while loading
     document.body.style.overflow = "hidden";
@@ -29,7 +29,7 @@ export function Preloader() {
       clearTimeout(timer);
       document.body.style.overflow = "auto";
     };
-  }, []);
+  }, [showPreloader]);
 
   if (!showPreloader) return null;
 

@@ -84,7 +84,7 @@ export default function WorkArchive() {
                   className={`relative group ${isEven ? 'md:mt-0' : 'md:mt-24'}`}
                 >
                   <div className="font-sans text-secondary text-[10px] tracking-widest mb-3 flex justify-between border-b border-white/10 pb-2">
-                    <span>// PRJ_{project.id}</span>
+                    <span>{"// PRJ_"}{project.id}</span>
                     <span>{project.year}</span>
                   </div>
                   

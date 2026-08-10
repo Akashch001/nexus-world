@@ -5,13 +5,33 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquare } from 'lucide-react';
 
+interface TawkAPI {
+  onLoad?: () => void;
+  onChatMaximized?: () => void;
+  onChatMinimized?: () => void;
+  hideWidget: () => void;
+  showWidget: () => void;
+  maximize: () => void;
+}
+
+declare global {
+  interface Window {
+    Tawk_API?: TawkAPI;
+  }
+}
+
 export function TawkChat() {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     // We hook into Tawk.to API to hide their default green bubble
     // and only show the window when our custom animated button is clicked
-    const tawk = (window as any).Tawk_API = (window as any).Tawk_API || {};
+    window.Tawk_API = window.Tawk_API || {
+      hideWidget: () => {},
+      showWidget: () => {},
+      maximize: () => {},
+    };
+    const tawk = window.Tawk_API;
     
     tawk.onLoad = function() {
       tawk.hideWidget();
@@ -28,7 +48,7 @@ export function TawkChat() {
   }, []);
 
   const openChat = () => {
-    const tawk = (window as any).Tawk_API;
+    const tawk = window.Tawk_API;
     if (tawk && tawk.maximize) {
       tawk.showWidget();
       tawk.maximize();

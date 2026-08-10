@@ -60,7 +60,7 @@ export function Navbar() {
                   <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                     <li className="row-span-3">
                       <NavigationMenuLink asChild>
-                        <a
+                        <Link
                           className="flex h-full w-full select-none flex-col justify-end overflow-hidden bg-cards border border-white/10 p-6 no-underline outline-none focus:shadow-md relative group"
                           href="/work"
                         >
@@ -74,7 +74,7 @@ export function Navbar() {
                               Explore our full portfolio of digital products and premium experiences.
                             </p>
                           </div>
-                        </a>
+                        </Link>
                       </NavigationMenuLink>
                     </li>
                     <ListItem href="/work/apex-fitness" title="Apex Fitness">

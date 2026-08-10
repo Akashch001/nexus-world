@@ -101,7 +101,7 @@ export function Services() {
 
                 <div className="relative z-10 flex justify-between items-start">
                   <span className="font-sans text-secondary text-xs tracking-widest font-medium">
-                    // SVC_{service.id}
+                    {"// SVC_"}{service.id}
                   </span>
                   <service.icon 
                     className={`w-5 h-5 transition-colors duration-500 ${isHovered ? 'text-accent' : 'text-white/20'}`} 

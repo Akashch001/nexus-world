@@ -53,7 +53,7 @@ export default function AboutPage() {
                 </span>
               </h2>
               <p className="font-sans text-secondary text-lg leading-relaxed">
-                Nexus doesn't simply build websites. We design and engineer digital products around the way people use technology.
+                Nexus doesn&apos;t simply build websites. We design and engineer digital products around the way people use technology.
               </p>
             </motion.div>
 
@@ -117,12 +117,12 @@ export default function AboutPage() {
           <Link href="/#contact">
             <button className="group relative overflow-hidden bg-white text-black px-12 py-6 font-sans text-lg uppercase tracking-widest font-semibold inline-flex items-center gap-4 transition-transform hover:scale-105 active:scale-95">
               <span className="relative z-10 flex items-center gap-4">
-                Let's Build What's Next
+                Let&apos;s Build What&apos;s Next
                 <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </span>
               <div className="absolute inset-0 bg-accent transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
               <span className="absolute inset-0 z-10 flex items-center justify-center gap-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                Let's Build What's Next
+                Let&apos;s Build What&apos;s Next
                 <ArrowUpRight className="w-6 h-6" />
               </span>
             </button>

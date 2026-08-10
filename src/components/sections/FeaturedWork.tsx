@@ -71,7 +71,7 @@ export function FeaturedWork() {
               Selected <br /> Work
             </h2>
             <p className="font-sans text-secondary text-sm mt-4 max-w-md">
-              A selection of digital products and experiences we've designed and built.
+              A selection of digital products and experiences we&apos;ve designed and built.
             </p>
           </motion.div>
 
@@ -98,7 +98,7 @@ export function FeaturedWork() {
             className="md:col-span-7 relative group"
           >
             <div className="font-sans text-secondary text-xs tracking-widest mb-4 flex justify-between border-b border-white/10 pb-2">
-              <span>// PRJ_{projects[0].id}</span>
+              <span>{"// PRJ_"}{projects[0].id}</span>
               <span>{projects[0].year}</span>
             </div>
             <Link href="/work" className="block relative aspect-[4/3] overflow-hidden bg-cards border border-white/10 group-hover:border-white/40 transition-colors duration-500">
@@ -132,7 +132,7 @@ export function FeaturedWork() {
             className="md:col-span-5 md:mt-48 relative group"
           >
             <div className="font-sans text-secondary text-xs tracking-widest mb-4 flex justify-between border-b border-white/10 pb-2">
-              <span>// PRJ_{projects[1].id}</span>
+              <span>{"// PRJ_"}{projects[1].id}</span>
               <span>{projects[1].year}</span>
             </div>
             <Link href="/work" className="block relative aspect-[3/4] overflow-hidden bg-cards border border-white/10 group-hover:border-white/40 transition-colors duration-500">
@@ -165,7 +165,7 @@ export function FeaturedWork() {
             className="md:col-span-5 relative group"
           >
             <div className="font-sans text-secondary text-xs tracking-widest mb-4 flex justify-between border-b border-white/10 pb-2">
-              <span>// PRJ_{projects[2].id}</span>
+              <span>{"// PRJ_"}{projects[2].id}</span>
               <span>{projects[2].year}</span>
             </div>
             <Link href="/work" className="block relative aspect-square overflow-hidden bg-cards border border-white/10 group-hover:border-white/40 transition-colors duration-500">
@@ -198,7 +198,7 @@ export function FeaturedWork() {
             className="md:col-span-7 md:-mt-32 relative group"
           >
             <div className="font-sans text-secondary text-xs tracking-widest mb-4 flex justify-between border-b border-white/10 pb-2">
-              <span>// PRJ_{projects[3].id}</span>
+              <span>{"// PRJ_"}{projects[3].id}</span>
               <span>{projects[3].year}</span>
             </div>
             <Link href="/work" className="block relative aspect-[4/3] overflow-hidden bg-cards border border-white/10 group-hover:border-white/40 transition-colors duration-500">

@@ -4,7 +4,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { GridOverlay } from "@/components/ui/GridOverlay";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -79,7 +78,7 @@ export default function CaseStudyPage() {
           >
             {/* Placeholder Image */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-              <span className="font-sans text-secondary text-xs tracking-widest uppercase">// HERO_IMAGE</span>
+              <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// HERO_IMAGE"}</span>
             </div>
           </motion.div>
 
@@ -89,7 +88,7 @@ export default function CaseStudyPage() {
             </div>
             <div className="md:col-span-8 font-sans text-secondary text-lg leading-relaxed space-y-6">
               <p>
-                Building a cohesive digital experience requires aligning business objectives with user needs. The primary challenge was to architect a solution that is both highly functional and aesthetically premium, reflecting the brand's position in the market.
+                Building a cohesive digital experience requires aligning business objectives with user needs. The primary challenge was to architect a solution that is both highly functional and aesthetically premium, reflecting the brand&apos;s position in the market.
               </p>
               <p>
                 We needed to unify multiple disparate systems into a single, intuitive interface without compromising on performance or scalability.
@@ -106,7 +105,7 @@ export default function CaseStudyPage() {
               className="aspect-square relative bg-cards border border-white/10 overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-                <span className="font-sans text-secondary text-xs tracking-widest uppercase">// DETAIL_01</span>
+                <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// DETAIL_01"}</span>
               </div>
             </motion.div>
             <motion.div 
@@ -117,7 +116,7 @@ export default function CaseStudyPage() {
               className="aspect-square relative bg-cards border border-white/10 overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-                <span className="font-sans text-secondary text-xs tracking-widest uppercase">// DETAIL_02</span>
+                <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// DETAIL_02"}</span>
               </div>
             </motion.div>
           </div>

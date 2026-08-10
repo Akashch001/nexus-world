@@ -1,9 +1,28 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Wireframe, MeshDistortMaterial } from "@react-three/drei";
+import { Float, MeshDistortMaterial } from "@react-three/drei";
 import { useRef, useMemo } from "react";
 import * as THREE from "three";
+
+function generateParticles(count: number) {
+  const temp = [];
+  let seed = 42;
+  const random = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  for (let i = 0; i < count; i++) {
+    const t = random() * 100;
+    const factor = 20 + random() * 100;
+    const speed = 0.01 + random() / 200;
+    const xFactor = -50 + random() * 100;
+    const yFactor = -50 + random() * 100;
+    const zFactor = -50 + random() * 100;
+    temp.push({ t, factor, speed, xFactor, yFactor, zFactor, mx: 0, my: 0 });
+  }
+  return temp;
+}
 
 function WireframeNode({ position, scale }: { position: [number, number, number], scale: number }) {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -52,25 +71,14 @@ function Particles({ count = 100 }) {
   
   const dummy = useMemo(() => new THREE.Object3D(), []);
   
-  const particles = useMemo(() => {
-    const temp = [];
-    for (let i = 0; i < count; i++) {
-      const t = Math.random() * 100;
-      const factor = 20 + Math.random() * 100;
-      const speed = 0.01 + Math.random() / 200;
-      const xFactor = -50 + Math.random() * 100;
-      const yFactor = -50 + Math.random() * 100;
-      const zFactor = -50 + Math.random() * 100;
-      temp.push({ t, factor, speed, xFactor, yFactor, zFactor, mx: 0, my: 0 });
-    }
-    return temp;
-  }, [count]);
+   
+  const particles = useMemo(() => generateParticles(count), [count]);
 
   useFrame((state) => {
     if (!meshRef.current) return;
     particles.forEach((particle, i) => {
-      let { t, factor, speed, xFactor, yFactor, zFactor } = particle;
-      t = particle.t += speed / 2;
+      const { factor, speed, xFactor, yFactor, zFactor } = particle;
+      const t = (particle.t += speed / 2);
       const a = Math.cos(t) + Math.sin(t * 1) / 10;
       const b = Math.sin(t) + Math.cos(t * 2) / 10;
       const s = Math.cos(t);

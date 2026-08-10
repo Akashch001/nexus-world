@@ -103,7 +103,7 @@ export default function ServicesPage() {
       <section className="relative py-20 bg-background">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col gap-16 md:gap-32">
-            {fullServices.map((service, index) => (
+            {fullServices.map((service) => (
               <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 40 }}
@@ -115,7 +115,7 @@ export default function ServicesPage() {
                 <div className="md:col-span-4 flex flex-col justify-start">
                   <div className="flex items-center gap-4 mb-6">
                     <span className="font-sans text-secondary text-xs tracking-widest font-medium border border-white/10 px-2 py-1 bg-white/5">
-                      // SVC_{service.id}
+                      {"// SVC_"}{service.id}
                     </span>
                     <service.icon className="w-6 h-6 text-accent" />
                   </div>
