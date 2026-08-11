@@ -21,6 +21,9 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Nexus World — Digital Product Design & Development",
   description: "Nexus World designs and builds digital products across strategy, UI/UX, web, mobile, SaaS, branding and AI.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
