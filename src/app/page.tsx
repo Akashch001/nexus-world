@@ -6,6 +6,7 @@ import { Services } from "@/components/sections/Services";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Process } from "@/components/sections/Process";
 import { ClientNetwork } from "@/components/sections/ClientNetwork";
+import { PrivacySection } from "@/components/sections/PrivacySection";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <FeaturedWork />
       <Process />
       <ClientNetwork />
+      <PrivacySection />
       <Contact />
       <Footer />
     </main>
