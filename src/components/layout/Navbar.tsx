@@ -21,6 +21,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileWorkOpen, setMobileWorkOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [estTime, setEstTime] = useState<string>("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,6 +29,25 @@ export function Navbar() {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Live Eastern Standard Time (EST) clock ticking every second
+  useEffect(() => {
+    const updateEstTime = () => {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString("en-US", {
+        timeZone: "America/New_York",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      setEstTime(`${formatted} EST`);
+    };
+
+    updateEstTime();
+    const interval = setInterval(updateEstTime, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   // Prevent background scrolling when mobile menu is open
@@ -153,7 +173,7 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <div className="hidden lg:flex flex-col items-end text-[10px] font-sans text-secondary uppercase tracking-widest mr-4">
               <span>SYS.TIME</span>
-              <span className="text-white">23:47:12 UTC+0</span>
+              <span className="text-white font-mono">{estTime || "14:47:12 EST"}</span>
             </div>
 
             <Link href="/#contact" className="hidden sm:block">
