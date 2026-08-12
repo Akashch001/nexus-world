@@ -5,9 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { GridOverlay } from "@/components/ui/GridOverlay";
 import { motion } from "framer-motion";
 import { DepthParallaxWords } from "@/components/ui/depth-parallax-words";
-import { Target, PenTool, Layers, Globe, Smartphone, Cloud, Cpu, Shapes } from "lucide-react";
+import { Target, PenTool, Layers, Globe, Smartphone, Cloud, Cpu, Shapes, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { InteractiveServicesShowcase } from "@/components/ui/InteractiveServicesShowcase";
 
 const fullServices = [
   { 
@@ -15,7 +15,7 @@ const fullServices = [
     title: "Product Strategy", 
     icon: Target, 
     whatItIs: "The foundational roadmap for your product.", 
-    whatWeDo: "We define the product, its users and the path forward.", 
+    whatWeDo: "Roadmap and architecture. We define the product, its users and the path forward.", 
     whatYouGet: "A clear product architecture, user personas, and a phased rollout plan." 
   },
   { 
@@ -23,7 +23,7 @@ const fullServices = [
     title: "UI/UX Design", 
     icon: PenTool, 
     whatItIs: "The visual and functional experience of the product.", 
-    whatWeDo: "We create clear flows, interfaces and digital experiences.", 
+    whatWeDo: "Interfaces and digital experiences. We create clear flows, interfaces and digital experiences.", 
     whatYouGet: "Wireframes, interactive prototypes, and premium interface designs." 
   },
   { 
@@ -31,7 +31,7 @@ const fullServices = [
     title: "Design Systems", 
     icon: Layers, 
     whatItIs: "A centralized library of design rules and components.", 
-    whatWeDo: "We build reusable systems that keep products consistent and scalable.", 
+    whatWeDo: "Reusable components and rules. We build reusable systems that keep products consistent and scalable.", 
     whatYouGet: "A comprehensive component library, design tokens, and documentation." 
   },
   { 
@@ -39,7 +39,7 @@ const fullServices = [
     title: "Web Development", 
     icon: Globe, 
     whatItIs: "The engineering behind web-based digital experiences.", 
-    whatWeDo: "We turn designs into fast, responsive digital experiences.", 
+    whatWeDo: "Fast, responsive web apps. We turn designs into fast, responsive digital experiences.", 
     whatYouGet: "A high-performance, accessible, and scalable web application." 
   },
   { 
@@ -47,7 +47,7 @@ const fullServices = [
     title: "Mobile Apps", 
     icon: Smartphone, 
     whatItIs: "Native or cross-platform mobile software.", 
-    whatWeDo: "We design and build thoughtful mobile experiences.", 
+    whatWeDo: "Native and cross-platform. We design and build thoughtful mobile experiences.", 
     whatYouGet: "A polished, deployable iOS or Android application." 
   },
   { 
@@ -55,7 +55,7 @@ const fullServices = [
     title: "SaaS Products", 
     icon: Cloud, 
     whatItIs: "Software as a Service platforms.", 
-    whatWeDo: "We design and develop scalable software products.", 
+    whatWeDo: "Scalable software products. We design and develop scalable software products.", 
     whatYouGet: "A secure, multi-tenant software architecture ready for scale." 
   },
   { 
@@ -63,7 +63,7 @@ const fullServices = [
     title: "AI Experiences", 
     icon: Cpu, 
     whatItIs: "Intelligent features and workflows powered by AI.", 
-    whatWeDo: "We bring useful AI into products and workflows.", 
+    whatWeDo: "Useful AI into products and workflows. We bring useful AI into products and workflows.", 
     whatYouGet: "Custom integrations, AI agents, or conversational interfaces." 
   },
   { 
@@ -71,7 +71,7 @@ const fullServices = [
     title: "Branding", 
     icon: Shapes, 
     whatItIs: "The visual identity of your company or product.", 
-    whatWeDo: "We create digital identities that help brands stand out.", 
+    whatWeDo: "Digital identities that help brands stand out. We create digital identities that help brands stand out.", 
     whatYouGet: "Logos, typography, color systems, and brand guidelines." 
   },
 ];
@@ -93,16 +93,27 @@ export default function ServicesPage() {
               <span className="w-8 h-[1px] bg-accent"></span>
               / CAPABILITIES
             </span>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-9xl font-bold uppercase tracking-tighter text-white leading-none">
+            <h1 className="font-display text-5xl md:text-7xl lg:text-9xl font-bold uppercase tracking-tighter text-white leading-none mb-6">
               <DepthParallaxWords text="WHAT WE DO" />
             </h1>
+            <p className="font-sans text-secondary text-base md:text-lg max-w-xl">
+              Explore our core capabilities with interactive subject showcases. Click any service to inspect its live visual sandbox.
+            </p>
           </motion.div>
         </div>
       </section>
 
+      {/* Interactive Capabilities Showcase */}
       <section className="relative py-20 bg-background">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col gap-16 md:gap-32">
+          <InteractiveServicesShowcase />
+        </div>
+      </section>
+
+      {/* Comprehensive Service Breakdown */}
+      <section className="relative py-20 bg-background border-t border-white/5">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="flex flex-col gap-16 md:gap-24">
             {fullServices.map((service) => (
               <motion.div
                 key={service.id}
@@ -114,7 +125,7 @@ export default function ServicesPage() {
               >
                 <div className="md:col-span-4 flex flex-col justify-start">
                   <div className="flex items-center gap-4 mb-6">
-                    <span className="font-sans text-secondary text-xs tracking-widest font-medium border border-white/10 px-2 py-1 bg-white/5">
+                    <span className="font-sans text-secondary text-xs tracking-widest font-medium border border-white/10 px-2.5 py-1 bg-white/5 rounded-md">
                       {"// SVC_"}{service.id}
                     </span>
                     <service.icon className="w-6 h-6 text-accent" />
