@@ -4,16 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function Preloader() {
+  const [shouldRender, setShouldRender] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [showPreloader] = useState(() => {
-    if (typeof window !== "undefined") {
-      return !sessionStorage.getItem("nexus_loaded");
-    }
-    return true;
-  });
 
   useEffect(() => {
-    if (!showPreloader) return;
+    // Check if the user has already seen the preloader in this session
+    const hasLoaded = typeof window !== "undefined" && sessionStorage.getItem("nexus_loaded");
+    if (hasLoaded) {
+      return;
+    }
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShouldRender(true);
 
     // Prevent scrolling while loading
     document.body.style.overflow = "hidden";
@@ -29,9 +31,9 @@ export function Preloader() {
       clearTimeout(timer);
       document.body.style.overflow = "auto";
     };
-  }, [showPreloader]);
+  }, []);
 
-  if (!showPreloader) return null;
+  if (!shouldRender || !isLoading) return null;
 
   return (
     <AnimatePresence>
