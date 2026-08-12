@@ -6,10 +6,11 @@ import { GridOverlay } from "@/components/ui/GridOverlay";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Sparkles, Utensils } from "lucide-react";
 import { useParams } from "next/navigation";
 import { DepthParallaxWords } from "@/components/ui/depth-parallax-words";
 import { NexusAIChatbotDemo } from "@/components/ui/NexusAIChatbotDemo";
+import { UrbanKitchenExperience } from "@/components/ui/UrbanKitchenExperience";
 
 interface CaseStudy {
   title: string;
@@ -48,14 +49,14 @@ const caseStudiesData: Record<string, CaseStudy> = {
   },
   "urban-kitchen": {
     title: "Urban Kitchen",
-    category: "E-Commerce Platform",
-    role: "Full-Stack Design & Web App",
-    year: "2025",
-    heroImage: "/images/urban_kitchen_ui.png",
-    challenge: "Crafting a premium culinary platform demanded an elegant e-commerce experience that seamlessly blended interactive menu customization, real-time table booking, and rapid checkout flows.",
-    solution: "We designed an immersive, media-rich storefront with auto-framing product showcases, instant filtering, and a sleek dark aesthetic.",
-    detailImage1: "/images/urban_kitchen_ui.png",
-    detailImage2: "/images/partners-grid.png",
+    category: "E-Commerce Culinary Platform",
+    role: "Culinary UX, Brand Identity & Full-Stack App",
+    year: "2026",
+    heroImage: "/images/urban_kitchen_hero.png",
+    challenge: "Crafting a luxury culinary digital platform demanded an experience as exquisite as fine dining itself. The challenge was to combine mood-lit urban kitchen aesthetics with a seamless ordering engine, real-time kitchen queue telemetry, and bespoke sommelier wine pairings.",
+    solution: "We designed an atmospheric, media-rich restaurant platform featuring gold glassmorphism cards, interactive Chef's Table customization, and live kitchen order telemetry.",
+    detailImage1: "/images/urban_kitchen_detail1.png",
+    detailImage2: "/images/urban_kitchen_detail2.png",
   },
   "dental-clinic": {
     title: "Dental Clinic",
@@ -72,21 +73,22 @@ const caseStudiesData: Record<string, CaseStudy> = {
 
 export default function CaseStudyPage() {
   const params = useParams();
-  const slug = (params?.slug as string) || "nexus-ai-chatbot";
+  const slug = (params?.slug as string) || "urban-kitchen";
 
   const study = caseStudiesData[slug] || {
     title: slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
     category: "Digital Product",
     role: "UI/UX & Engineering",
     year: "2026",
-    heroImage: "/images/nexus_ai_chatbot_hero.png",
+    heroImage: "/images/urban_kitchen_hero.png",
     challenge: "Building a cohesive digital experience requires aligning business objectives with user needs. The primary challenge was to architect a solution that is both highly functional and aesthetically premium.",
     solution: "We unified multiple disparate systems into a single, intuitive interface without compromising on performance or scalability.",
-    detailImage1: "/images/nexus_ai_chatbot_detail1.png",
-    detailImage2: "/images/nexus_ai_chatbot_detail2.png",
+    detailImage1: "/images/urban_kitchen_detail1.png",
+    detailImage2: "/images/urban_kitchen_detail2.png",
   };
 
   const isAIChatbot = slug === "nexus-ai-chatbot";
+  const isUrbanKitchen = slug === "urban-kitchen";
 
   return (
     <main className="relative min-h-screen bg-background text-primary selection:bg-accent/30 selection:text-highlight">
@@ -140,13 +142,13 @@ export default function CaseStudyPage() {
       <section className="relative py-20 bg-background">
         <div className="container mx-auto px-6 max-w-7xl">
           
-          {/* Brand New Futuristic Hero Showcase */}
+          {/* Main Hero Showcase */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full aspect-[16/9] relative bg-cards border border-white/10 rounded-3xl overflow-hidden mb-24 shadow-[0_0_80px_rgba(0,240,255,0.15)] group"
+            className="w-full aspect-[16/9] relative bg-cards border border-white/10 rounded-3xl overflow-hidden mb-24 shadow-[0_0_80px_rgba(245,158,11,0.15)] group"
           >
             <Image 
               src={study.heroImage} 
@@ -157,12 +159,12 @@ export default function CaseStudyPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
             <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/70 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-accent" />
-              {"// CONCEPT_HERO_SYSTEM"}
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              {"// URBAN_KITCHEN_ATMOSPHERE"}
             </div>
           </motion.div>
 
-          {/* Interactive AI Chatbot Demo Playground */}
+          {/* Interactive AI Chatbot Playground */}
           {isAIChatbot && (
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -184,6 +186,31 @@ export default function CaseStudyPage() {
               </div>
 
               <NexusAIChatbotDemo />
+            </motion.div>
+          )}
+
+          {/* Interactive Urban Kitchen Experience */}
+          {isUrbanKitchen && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="mb-24"
+            >
+              <div className="mb-8 text-center flex flex-col items-center">
+                <span className="font-sans text-amber-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 flex items-center gap-2">
+                  <Utensils className="w-4 h-4 text-amber-500" /> CHEF&apos;S TABLE EXPERIENCE
+                </span>
+                <h2 className="font-display text-3xl md:text-5xl font-bold uppercase text-white">
+                  Atmospheric Kitchen Ordering Engine
+                </h2>
+                <p className="font-sans text-secondary text-sm max-w-xl mt-3">
+                  Select gourmet dishes, customize sommelier wine pairings, and simulate instant ticket transmission to our real-time kitchen queue.
+                </p>
+              </div>
+
+              <UrbanKitchenExperience />
             </motion.div>
           )}
 
@@ -215,7 +242,7 @@ export default function CaseStudyPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
               <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
-                {"// PROMPT_WORKFLOW_GRAPH"}
+                {"// SOMMELIER_PAIRING_MENU"}
               </div>
             </motion.div>
 
@@ -234,7 +261,7 @@ export default function CaseStudyPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
               <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
-                {"// VOICE_TELEMETRY_SPECTRUM"}
+                {"// CHEF_KITCHEN_QUEUE_HUD"}
               </div>
             </motion.div>
           </div>
