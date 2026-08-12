@@ -30,12 +30,13 @@ const PRIVACY_PILLARS = [
 ];
 
 function ScrollWord({ word, index, totalWords, progress }: { word: string; index: number; totalWords: number; progress: MotionValue<number> }) {
-  const start = index / totalWords;
-  const end = Math.min(1, start + (1.5 / totalWords));
+  // Compression factor (0.65): ensures 100% of all words complete highlighting when card is in upper-center viewport
+  const start = (index / totalWords) * 0.65;
+  const end = Math.min(1, start + 0.12);
 
-  // High-contrast base opacity (0.38) ensures 100% readability even before scrolling
-  const opacity = useTransform(progress, [start, end], [0.38, 1]);
-  const color = useTransform(progress, [start, end], ["rgba(255,255,255,0.38)", "rgba(255,255,255,1)"]);
+  // High contrast base opacity (0.55) so every word is 100% clear and legible at all times on desktop & laptop
+  const opacity = useTransform(progress, [start, end], [0.55, 1]);
+  const color = useTransform(progress, [start, end], ["rgba(255,255,255,0.55)", "rgba(255,255,255,1)"]);
 
   const isHighlightWord = ["privacy", "encrypted", "isolated", "explicit"].includes(word.toLowerCase().replace(/[^a-z]/g, ""));
 
@@ -55,16 +56,16 @@ export function PrivacySection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // Target the card directly so animation completes while centered in viewport
+  // Target card: starts at 85% viewport, completes early at center 50% viewport so no text goes under navbar un-highlighted
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start 0.75", "center 0.45"]
+    offset: ["start 0.85", "center 0.5"]
   });
 
   const words = PRIVACY_STATEMENT.split(" ");
 
   return (
-    <section id="privacy" ref={containerRef} className="relative bg-background py-36 border-t border-white/5 overflow-hidden">
+    <section id="privacy" ref={containerRef} className="relative bg-background py-24 md:py-32 border-t border-white/5 overflow-hidden">
       
       {/* Subtle Ambient Radial Glow */}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.08)_0%,transparent_70%)] pointer-events-none" />
@@ -72,7 +73,7 @@ export function PrivacySection() {
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         
         {/* Section Header */}
-        <div className="mb-16 text-center flex flex-col items-center">
+        <div className="mb-12 md:mb-16 text-center flex flex-col items-center">
           <span className="font-sans text-highlight text-xs font-bold tracking-[0.2em] uppercase mb-3 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-highlight" /> /08 — PRIVACY & DATA SECURITY
           </span>
@@ -84,7 +85,7 @@ export function PrivacySection() {
         {/* High-Readability Word-By-Word Scroll Highlight Statement Box */}
         <div 
           ref={cardRef}
-          className="bg-black/80 border border-white/15 rounded-3xl p-8 sm:p-12 md:p-16 backdrop-blur-2xl shadow-[0_0_90px_rgba(0,0,0,0.95)] max-w-5xl mx-auto mb-20 relative group"
+          className="bg-black/85 border border-white/15 rounded-3xl p-8 sm:p-12 md:p-14 backdrop-blur-2xl shadow-[0_0_90px_rgba(0,0,0,0.95)] max-w-5xl mx-auto mb-16 md:mb-20 relative group"
         >
           {/* Subtle cyan top border accent */}
           <div className="absolute top-0 left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-highlight/50 to-transparent"></div>
