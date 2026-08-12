@@ -13,7 +13,7 @@ const projects = [
     category: "Mobile App UI/UX",
     year: "2026",
     description: "A complete mobile ecosystem for fitness tracking and coaching.",
-    image: "/images/apex_fitness_ui.png",
+    image: "/images/apex_fitness_hero.png",
   },
   {
     id: "02",

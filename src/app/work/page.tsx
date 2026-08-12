@@ -17,7 +17,7 @@ export default function WorkArchive() {
       category: "Mobile App UI/UX",
       year: "2026",
       slug: "apex-fitness",
-      image: "/images/apex_fitness_ui.png",
+      image: "/images/apex_fitness_hero.png",
     },
     {
       id: "02",
