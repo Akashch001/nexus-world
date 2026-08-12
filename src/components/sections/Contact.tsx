@@ -86,12 +86,12 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative bg-background py-32 border-t border-white/5 overflow-hidden">
-      
+
       {/* Decorative Glow Grid */}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,rgba(0,240,255,0.08)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -107,13 +107,13 @@ export function Contact() {
             Let&apos;s Solve Your Business Problems
           </h2>
           <p className="font-sans text-secondary text-base md:text-lg max-w-xl mt-4">
-            Reach us anytime via <a href="mailto:contact@nexus.dev" className="text-accent hover:underline font-semibold">contact@nexus.dev</a> or fill out the project inquiry below.
+            Reach us anytime via <a href="mailto:contact@nexus.dev" className="text-accent hover:underline font-semibold">contact@nexus.dev</a> or fill out the project enquiry below.
           </p>
         </motion.div>
 
         {/* Main Grid: Info + Apple Dark Glass Card Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
+
           {/* Left Column: Quick Contact Cards */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -178,9 +178,9 @@ export function Contact() {
             className="lg:col-span-8"
           >
             <div className="bg-black/70 border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)] relative">
-              
+
               <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
-                
+
                 {/* Service Interest Pill Selector */}
                 <div>
                   <label className="font-sans text-xs font-bold text-white uppercase tracking-widest mb-3 block">
@@ -194,11 +194,10 @@ export function Contact() {
                           key={idx}
                           type="button"
                           onClick={() => setSelectedService(service)}
-                          className={`font-sans text-xs px-4 py-2.5 rounded-full border transition-all duration-300 ${
-                            isSelected
+                          className={`font-sans text-xs px-4 py-2.5 rounded-full border transition-all duration-300 ${isSelected
                               ? "bg-white text-black font-bold border-white shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-[1.02]"
                               : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white"
-                          }`}
+                            }`}
                         >
                           {service}
                         </button>
@@ -213,8 +212,8 @@ export function Contact() {
                     <label htmlFor="firstName" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
                       First Name <span className="text-accent">*</span>
                     </label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       id="firstName"
                       name="firstName"
                       required
@@ -230,8 +229,8 @@ export function Contact() {
                     <label htmlFor="lastName" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
                       Last Name <span className="text-accent">*</span>
                     </label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       id="lastName"
                       name="lastName"
                       required
@@ -249,9 +248,9 @@ export function Contact() {
                   <label htmlFor="email" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
                     Email Address <span className="text-accent">*</span>
                   </label>
-                  <input 
-                    type="email" 
-                    id="email" 
+                  <input
+                    type="email"
+                    id="email"
                     name="email"
                     required
                     placeholder="name@company.com"
@@ -264,7 +263,7 @@ export function Contact() {
 
                 {/* Phone & Country Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  
+
                   {/* Phone with Country Code Dropdown */}
                   <div className="flex flex-col gap-2">
                     <label htmlFor="phone" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
@@ -286,9 +285,9 @@ export function Contact() {
                         </select>
                         <ChevronDown className="w-3.5 h-3.5 text-white/40 absolute right-2 pointer-events-none" />
                       </div>
-                      <input 
-                        type="tel" 
-                        id="phone" 
+                      <input
+                        type="tel"
+                        id="phone"
                         name="phone"
                         placeholder="Your Number"
                         value={formData.phone}
@@ -304,9 +303,9 @@ export function Contact() {
                     <label htmlFor="country" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
                       Country / Region
                     </label>
-                    <input 
-                      type="text" 
-                      id="country" 
+                    <input
+                      type="text"
+                      id="country"
                       name="country"
                       placeholder="Your Country"
                       value={formData.country}
@@ -322,8 +321,8 @@ export function Contact() {
                   <label htmlFor="message" className="font-sans text-xs font-bold text-white/80 uppercase tracking-wider">
                     Message / Project Requirements <span className="text-accent">*</span>
                   </label>
-                  <textarea 
-                    id="message" 
+                  <textarea
+                    id="message"
                     name="message"
                     rows={4}
                     required
@@ -336,8 +335,8 @@ export function Contact() {
                 </div>
 
                 {/* Glowing Apple-Style Submit Button */}
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={status === "submitting"}
                   className="group relative overflow-hidden bg-white text-black font-sans text-sm font-bold uppercase tracking-widest py-4 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] mt-3 shadow-[0_0_30px_rgba(255,255,255,0.2)] disabled:opacity-50"
                 >
