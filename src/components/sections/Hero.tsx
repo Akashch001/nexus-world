@@ -93,21 +93,17 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.2 }}
-            className="flex flex-col sm:flex-row gap-4 pointer-events-auto"
+            className="flex flex-col sm:flex-row gap-4 pointer-events-auto w-full sm:w-auto"
           >
-            <Link href="#contact" className="group relative overflow-hidden bg-white text-black px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 w-fit">
+            <Link href="#contact" className="group relative overflow-hidden bg-white text-black px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 w-full sm:w-fit">
               <span className="relative z-10 flex items-center gap-2">
                 Start a Project
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </span>
               <div className="absolute inset-0 bg-accent transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
-              <span className="absolute inset-0 z-10 flex items-center justify-center gap-2 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                Start a Project
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
             </Link>
             
-            <Link href="/work" className="group relative overflow-hidden bg-transparent border border-white/20 text-white px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors hover:border-white/60 w-fit">
+            <Link href="/work" className="group relative overflow-hidden bg-transparent border border-white/20 text-white px-8 py-4 font-sans text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors hover:border-white/60 w-full sm:w-fit">
               View Our Work
             </Link>
           </motion.div>
