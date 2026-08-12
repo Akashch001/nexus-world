@@ -4,17 +4,86 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { GridOverlay } from "@/components/ui/GridOverlay";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useParams } from "next/navigation";
 import { DepthParallaxWords } from "@/components/ui/depth-parallax-words";
 
+interface CaseStudy {
+  title: string;
+  category: string;
+  role: string;
+  year: string;
+  heroImage: string;
+  challenge: string;
+  solution: string;
+  detailImage1: string;
+  detailImage2: string;
+}
+
+const caseStudiesData: Record<string, CaseStudy> = {
+  "apex-fitness": {
+    title: "Apex Fitness",
+    category: "Mobile App UI/UX",
+    role: "Product Design, Mobile Engineering",
+    year: "2026",
+    heroImage: "/images/apex_fitness_ui.png",
+    challenge: "Building a high-performance athlete tracking platform required processing real-time biometric metrics without cluttering the mobile UI. The primary challenge was to architect a dark-mode first interface that displays complex heart-rate zones, muscle fatigue heatmaps, and recovery scores at a glance during high-intensity training.",
+    solution: "We engineered a dynamic metric architecture featuring custom telemetry charts, reactive zone indicators, and muscle recovery heatmaps wrapped in a sleek glassmorphic dark theme designed for seamless readability.",
+    detailImage1: "/images/apex_fitness_detail1.png",
+    detailImage2: "/images/apex_fitness_detail2.png",
+  },
+  "nexus-ai-chatbot": {
+    title: "Nexus AI Chatbot",
+    category: "AI Interface Design",
+    role: "AI Workflow, UI Engineering",
+    year: "2025",
+    heroImage: "/images/chatbot-v2.png",
+    challenge: "Designing a next-generation conversational AI workspace required creating a friction-free interface that supports multimodal prompt chains, context caching, and real-time streaming response visualization.",
+    solution: "We developed a cinematic, high-density AI dashboard with dynamic message history, streaming tokens, and contextual sidebars for seamless developer collaboration.",
+    detailImage1: "/images/chatbot-v2.png",
+    detailImage2: "/images/partners-grid-v2.png",
+  },
+  "urban-kitchen": {
+    title: "Urban Kitchen",
+    category: "E-Commerce Platform",
+    role: "Full-Stack Design & Web App",
+    year: "2025",
+    heroImage: "/images/urban_kitchen_ui.png",
+    challenge: "Crafting a premium culinary platform demanded an elegant e-commerce experience that seamlessly blended interactive menu customization, real-time table booking, and rapid checkout flows.",
+    solution: "We designed an immersive, media-rich storefront with auto-framing product showcases, instant filtering, and a sleek dark aesthetic.",
+    detailImage1: "/images/urban_kitchen_ui.png",
+    detailImage2: "/images/partners-grid.png",
+  },
+  "dental-clinic": {
+    title: "Dental Clinic",
+    category: "Web Experience",
+    role: "Brand Identity, Web Platform",
+    year: "2025",
+    heroImage: "/images/dental_clinic_ui.png",
+    challenge: "Modernizing a medical practice website meant balancing clinical trust with cutting-edge digital elegance, ensuring patients can easily schedule appointments and review specialized procedures.",
+    solution: "We delivered a clean, ultra-responsive web platform featuring interactive service grids, patient testimonials, and instant online booking.",
+    detailImage1: "/images/dental_clinic_ui.png",
+    detailImage2: "/images/partners-grid-v2.png",
+  }
+};
+
 export default function CaseStudyPage() {
   const params = useParams();
-  const slug = params?.slug as string;
+  const slug = (params?.slug as string) || "apex-fitness";
 
-  // Derive title from slug for demo purposes
-  const title = slug ? slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : "Case Study";
+  const study = caseStudiesData[slug] || {
+    title: slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+    category: "Digital Product",
+    role: "UI/UX & Engineering",
+    year: "2026",
+    heroImage: "/images/apex_fitness_ui.png",
+    challenge: "Building a cohesive digital experience requires aligning business objectives with user needs. The primary challenge was to architect a solution that is both highly functional and aesthetically premium.",
+    solution: "We unified multiple disparate systems into a single, intuitive interface without compromising on performance or scalability.",
+    detailImage1: "/images/apex_fitness_detail1.png",
+    detailImage2: "/images/apex_fitness_detail2.png",
+  };
 
   return (
     <main className="relative min-h-screen bg-background text-primary selection:bg-accent/30 selection:text-highlight">
@@ -40,27 +109,25 @@ export default function CaseStudyPage() {
               / CASE STUDY
             </span>
             <h1 className="font-display text-5xl md:text-7xl lg:text-9xl font-bold uppercase tracking-tighter text-white leading-none mb-12">
-              <DepthParallaxWords text={title} />
+              <DepthParallaxWords text={study.title} />
             </h1>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-8 mt-16">
               <div>
                 <h4 className="font-sans text-[10px] text-white/40 uppercase tracking-widest mb-2">Client</h4>
-                <p className="font-sans text-sm text-white">{title}</p>
+                <p className="font-sans text-sm text-white font-semibold">{study.title}</p>
               </div>
               <div>
                 <h4 className="font-sans text-[10px] text-white/40 uppercase tracking-widest mb-2">Role</h4>
-                <p className="font-sans text-sm text-white">Product Design, Development</p>
+                <p className="font-sans text-sm text-white">{study.role}</p>
               </div>
               <div>
                 <h4 className="font-sans text-[10px] text-white/40 uppercase tracking-widest mb-2">Year</h4>
-                <p className="font-sans text-sm text-white">2026</p>
+                <p className="font-sans text-sm text-white">{study.year}</p>
               </div>
               <div>
-                <h4 className="font-sans text-[10px] text-white/40 uppercase tracking-widest mb-2">Link</h4>
-                <Link href="#" className="font-sans text-sm text-accent hover:text-white transition-colors flex items-center gap-1">
-                  Visit Site <ArrowUpRight className="w-3 h-3" />
-                </Link>
+                <h4 className="font-sans text-[10px] text-white/40 uppercase tracking-widest mb-2">Category</h4>
+                <p className="font-sans text-sm text-accent font-semibold">{study.category}</p>
               </div>
             </div>
           </motion.div>
@@ -69,54 +136,75 @@ export default function CaseStudyPage() {
 
       <section className="relative py-20 bg-background">
         <div className="container mx-auto px-6 max-w-7xl">
+          {/* Main Hero Image showcase with Auto-Framing */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full aspect-[16/9] relative bg-cards border border-white/10 overflow-hidden mb-32"
+            className="w-full aspect-[16/9] relative bg-cards border border-white/10 rounded-2xl overflow-hidden mb-24 shadow-2xl group"
           >
-            {/* Placeholder Image */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-              <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// HERO_IMAGE"}</span>
+            <Image 
+              src={study.heroImage} 
+              alt={study.title}
+              fill
+              priority
+              className="object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
+              {"// HERO_PREVIEW"}
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-32">
+          {/* Challenge & Solution Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
             <div className="md:col-span-4">
-              <h2 className="font-display text-3xl font-bold uppercase text-white">The Challenge</h2>
+              <h2 className="font-display text-3xl md:text-4xl font-bold uppercase text-white tracking-tight">The Challenge</h2>
             </div>
             <div className="md:col-span-8 font-sans text-secondary text-lg leading-relaxed space-y-6">
-              <p>
-                Building a cohesive digital experience requires aligning business objectives with user needs. The primary challenge was to architect a solution that is both highly functional and aesthetically premium, reflecting the brand&apos;s position in the market.
-              </p>
-              <p>
-                We needed to unify multiple disparate systems into a single, intuitive interface without compromising on performance or scalability.
-              </p>
+              <p>{study.challenge}</p>
+              <p>{study.solution}</p>
             </div>
           </div>
 
+          {/* Detail Images Showcase with Auto-Framing */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-32">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="aspect-square relative bg-cards border border-white/10 overflow-hidden"
+              className="aspect-square relative bg-cards border border-white/10 rounded-2xl overflow-hidden shadow-2xl group"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-                <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// DETAIL_01"}</span>
+              <Image 
+                src={study.detailImage1} 
+                alt={`${study.title} Detail 1`}
+                fill
+                className="object-cover object-center filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
+                {"// PERFORMANCE_DASHBOARD"}
               </div>
             </motion.div>
+
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="aspect-square relative bg-cards border border-white/10 overflow-hidden"
+              className="aspect-square relative bg-cards border border-white/10 rounded-2xl overflow-hidden shadow-2xl group"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center">
-                <span className="font-sans text-secondary text-xs tracking-widest uppercase">{"// DETAIL_02"}</span>
+              <Image 
+                src={study.detailImage2} 
+                alt={`${study.title} Detail 2`}
+                fill
+                className="object-cover object-center filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-6 left-6 font-sans text-xs tracking-widest text-secondary uppercase bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
+                {"// WORKOUT_ANALYTICS"}
               </div>
             </motion.div>
           </div>
@@ -127,10 +215,10 @@ export default function CaseStudyPage() {
       <section className="relative py-32 bg-[#050505] overflow-hidden border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
           <span className="font-sans text-accent text-xs font-bold tracking-[0.2em] uppercase mb-4">
-            Next Project
+            Next Steps
           </span>
           <h2 className="font-display text-4xl md:text-6xl font-bold uppercase text-white mb-8">
-            Continue Exploring
+            Explore All Projects
           </h2>
           <Link href="/work">
             <button className="group relative overflow-hidden bg-white text-black px-12 py-6 font-sans text-lg uppercase tracking-widest font-semibold inline-flex items-center gap-4 transition-transform hover:scale-105 active:scale-95">
