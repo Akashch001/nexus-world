@@ -85,12 +85,12 @@ export function PrivacySection() {
         {/* High-Readability Word-By-Word Scroll Highlight Statement Box */}
         <div 
           ref={cardRef}
-          className="bg-black/85 border border-white/15 rounded-3xl p-8 sm:p-12 md:p-14 backdrop-blur-2xl shadow-[0_0_90px_rgba(0,0,0,0.95)] max-w-5xl mx-auto mb-16 md:mb-20 relative group"
+          className="bg-black/85 border border-white/15 rounded-3xl p-6 sm:p-10 md:p-12 backdrop-blur-2xl shadow-[0_0_90px_rgba(0,0,0,0.95)] max-w-4xl mx-auto mb-16 md:mb-20 relative group"
         >
           {/* Subtle cyan top border accent */}
           <div className="absolute top-0 left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-highlight/50 to-transparent"></div>
 
-          <div className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-relaxed sm:leading-relaxed tracking-tight text-left">
+          <div className="font-display text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold leading-relaxed sm:leading-relaxed md:leading-[1.65] tracking-tight text-left">
             {words.map((word, i) => (
               <ScrollWord
                 key={i}
