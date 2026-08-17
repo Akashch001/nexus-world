@@ -107,7 +107,7 @@ export function Contact() {
             Let&apos;s Solve Your Business Problems
           </h2>
           <p className="font-sans text-secondary text-base md:text-lg max-w-xl mt-4">
-            Reach us anytime via <a href="mailto:contact@nexus.dev" className="text-accent hover:underline font-semibold">contact@nexus.dev</a> or fill out the project enquiry below.
+            Reach us anytime via <a href="mailto:connect@nexusworld.in" className="text-accent hover:underline font-semibold">connect@nexusworld.in</a> or fill out the project enquiry below.
           </p>
         </motion.div>
 
@@ -142,8 +142,8 @@ export function Contact() {
                     </div>
                     <div>
                       <span className="font-sans text-[10px] text-white/40 uppercase tracking-widest block">EMAIL INQUIRIES</span>
-                      <a href="mailto:contact@nexus.dev" className="font-sans font-semibold text-white hover:text-accent transition-colors text-sm">
-                        contact@nexus.dev
+                      <a href="mailto:connect@nexusworld.in" className="font-sans font-semibold text-white hover:text-accent transition-colors text-sm">
+                        connect@nexusworld.in
                       </a>
                     </div>
                   </div>
