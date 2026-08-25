@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Mail, Phone, CheckCircle2, AlertCircle, Loader2, Sparkles, ShieldCheck, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Mail, CheckCircle2, AlertCircle, Loader2, Sparkles, ShieldCheck, ChevronDown, Globe } from "lucide-react";
 
 const COUNTRY_CODES = [
   { code: "+1", country: "US/CA", flag: "🇺🇸" },
@@ -148,16 +148,20 @@ export function Contact() {
                     </div>
                   </div>
 
-                  {/* Phone Card */}
+                  {/* Studio Location & Global Availability Card */}
                   <div className="flex items-center gap-4 group">
                     <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:border-accent group-hover:text-accent transition-colors">
-                      <Phone className="w-5 h-5" />
+                      <Globe className="w-5 h-5 text-accent" />
                     </div>
                     <div>
-                      <span className="font-sans text-[10px] text-white/40 uppercase tracking-widest block">DIRECT LINE</span>
-                      <a href="tel:+12223434545" className="font-sans font-semibold text-white hover:text-accent transition-colors text-sm">
-                        +1(222) 343-4545
-                      </a>
+                      <span className="font-sans text-[10px] text-white/40 uppercase tracking-widest block">STUDIO LOCATION</span>
+                      <span className="font-sans font-semibold text-white text-sm flex items-center gap-2">
+                        India &amp; Global Remote
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                      </span>
                     </div>
                   </div>
                 </div>
